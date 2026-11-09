@@ -184,29 +184,29 @@ def default_generation(n = 13):
 if __name__ == "__main__":
     import timeit
     
-    N = 8
-    t_start = timeit.default_timer()
-    new_N = generate_unique_necklaces(N,tqdm_disable=False)
-    t_end = timeit.default_timer()
-    print(f"New Method: {(t_end - t_start):.1g}s | n_uniques = {len(new_N)}")
+    # N = 8
+    # t_start = timeit.default_timer()
+    # new_N = generate_unique_necklaces(N,tqdm_disable=False)
+    # t_end = timeit.default_timer()
+    # print(f"New Method: {(t_end - t_start):.1g}s | n_uniques = {len(new_N)}")
 
-    t_start = timeit.default_timer()
-    old_N = generate_unique_combinations(N,tqdm_disable=False)
-    t_end = timeit.default_timer()
-    print(f"Old Method: {(t_end - t_start):.1g}s | n_uniques = {len(old_N)}")
+    # t_start = timeit.default_timer()
+    # old_N = generate_unique_combinations(N,tqdm_disable=False)
+    # t_end = timeit.default_timer()
+    # print(f"Old Method: {(t_end - t_start):.1g}s | n_uniques = {len(old_N)}")
 
     
 
 
-    # The result is that the ernesti method works best and so we will use that. It is based off the 
-    # Lyndon word algorithm if you're curious for futher reading
+    # # The result is that the ernesti method works best and so we will use that. It is based off the 
+    # # Lyndon word algorithm if you're curious for futher reading
     
-    t_start = timeit.default_timer()
-    old_N = generate_unique_binaries_ernesti(N)
-    t_end = timeit.default_timer()
-    print(f"Ernesti Method, Generating for {N}-length binaries: {(t_end - t_start):.3g}s | n_uniques = {len(old_N)}")
+    # t_start = timeit.default_timer()
+    # old_N = generate_unique_binaries_ernesti(N)
+    # t_end = timeit.default_timer()
+    # print(f"Ernesti Method, Generating for {N}-length binaries: {(t_end - t_start):.3g}s | n_uniques = {len(old_N)}")
     
-
+    print(default_generation(5))
 
     #CURRENT EXPERIMENTS
     # IF we wanted to push this even faster (which would be silly) we could skip numbers over (2^N)/2

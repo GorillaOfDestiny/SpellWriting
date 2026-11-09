@@ -69,7 +69,7 @@ class spell():
         self.ritual = input_obj.ritual
         self.att_strs = [self.level,self.school,self.damagetype,self.aoe,self.range,self.duration,
                          self.concentration,self.ritual]
-        
+
         self.base_fn = base_fn
         self.base_kwargs = base_kwargs
         self.line_fn = line_fn
@@ -111,6 +111,7 @@ class spell():
             f.close()
         data = [d.replace("\n","").lower() for d in data]
         return(data)
+    
     def get_decimal_values(self,override_dict = {}):
         decimal_array = np.zeros(self.n_att)
         override_keys = list(override_dict.keys())
@@ -122,6 +123,7 @@ class spell():
                 idx = att_items.index(self.att_strs[i])
                 decimal_array[i] = idx
         return(decimal_array)
+    
     def get_binary_values(self,override_dict = {}):
         binary_values = default_generation()
         self.binary_array = np.zeros((self.n_att,self.n_pol),dtype = int)
@@ -142,6 +144,16 @@ class spell():
         self.range_b = binary_values[4]
         self.duration_b = binary_values[5]
 
+    def get_connection_array(self):
+        #converts usual binary into an array that tells you which dots are connected
+        connections_array = np.zeros((13,13))
+        for k_i in range(6):
+            k =k_i+ 1
+            for j in range(13):
+                if self.binary_array[k_i,j] == 1:
+                    connections_array[j,(j+k)%13] += 1
+        return(connections_array)
+
     def draw(self,annotate = False,
              show_all_paths = False,
              savename = "output.png",
@@ -153,7 +165,8 @@ class spell():
              dot_size = 50,
              legend_fontsize = 10,
              legend_anchor = (1,0.75),
-             show_name = False):
+             show_name = False,
+             transparent = False):
         assert self.n_pol == self.binary_array.shape[1]
         assert self.n_att == self.binary_array.shape[0]
         cmap = plt.get_cmap(cmap)
@@ -205,11 +218,9 @@ class spell():
         if show_name:
             axs.set_title(self.__name__)
         if savename is not None:
-            plt.savefig(savename,dpi = output_dpi,bbox_inches = 'tight')
+            plt.savefig(savename,dpi = output_dpi,bbox_inches = 'tight',transparent = transparent)
         else:
             plt.show()
-
-
 
     def draw_all_paths(self,x_vals,y_vals,axs,
                        all_ls = "--",all_c = 'k',all_alpha = 0.7,all_lw = 0.5):
@@ -230,18 +241,22 @@ if __name__ == "__main__":
                                   "fire","sphere (20)",
                                   "150 feet","Instantaneous",
                                   spell_name="")
+    # test_inp = custom_spell_input(8,"transmutation",
+    #                               "none","none",
+    #                               "self","Up to 8 hours",
+    #                               spell_name="",
+    #                               concentration = True)
     # test_obj = spell(test_inp,
     #                  bases.polygon,
     #                  base_kwargs = [],
     #                  line_fn = line_shapes.straight,
     #                  line_kwargs = [])
-    test_obj = spell(test_inp,ignore_atts=True,
-                     n_pol = 5,n_att = 2,
-                     base_kwargs = [1,-2*np.pi/5])
-    
-    test_obj.binary_array = np.zeros((test_obj.n_att,test_obj.n_pol))
-    test_obj.binary_array[0] = np.array([0,0,0,0,1])
-    test_obj.draw(savename = None,show_all_paths=True,annotate=False,
-                  show_name=True)
+    test_obj = spell(test_inp)
+    print(test_obj.binary_array)
+    #test_obj.binary_array = np.zeros((test_obj.n_att,test_obj.n_pol))
+    #test_obj.binary_array[0] = np.array([0,0,0,0,1])
+    test_obj.draw(savename = "fireball.png",show_all_paths=True,annotate=False,
+                  show_name=True,transparent = True
+                  )
     
     
