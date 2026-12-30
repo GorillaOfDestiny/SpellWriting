@@ -36,21 +36,21 @@ The `spell` object takes another object as input which has all the spell attribu
 
 ```python
 
-test_inp = custom_spell_input(3,"evocation",
-                                "fire","sphere (20)",
-                                "150 feet","Instantaneous")
+test_inp = custom_spell_input(3, "evocation",
+                              "fire", "sphere (20)",
+                              "150 feet", "Instantaneous")
 test_obj = spell(test_inp,
-                    bases.polygon,
-                    base_kwargs = [],
-                    line_fn = line_shapes.straight,
-                    line_kwargs = [])
-test_obj.draw(savename = None,show_all_paths=True,annotate=False,
-                show_name=True)
+                 bases.polygon,
+                 base_kwargs=[],
+                 line_fn=line_shapes.straight,
+                 line_kwargs=[])
+test_obj.draw(save_name=None, show_all_paths=True, annotate=False,
+              show_name=True)
 ```
 
 ## Drawing Modules (bases.py and line_shapes.py)
 
-In `bases.py` and `line_shapes.py` you can find the fundamental functions for drawing our spells. 
+In `bases.py` and `line_shapes.py` you can find the fundamental functions for drawing our spells.
 
 The "bases" are the arangment of our dots, the "lines" are the lines connecting said dots. See the individual functions for their use.
 

@@ -1,0 +1,57 @@
+[tools]
+"aqua:uv" = "latest"
+github-cli = "latest"
+ruff = "latest"
+
+[env]
+PROJECT_NAME = "{{ config_root | basename }}"
+UV_PYTHON = { value = "", tools = true }
+
+[settings]
+experimental = true
+lockfile = true
+python.uv_venv_auto = true
+
+[hooks]
+enter = ["mise run enter-hook"]
+
+[[watch_files]]
+patterns = [".git/HEAD"]
+run = "mise run enter-hook"
+
+[tasks.enter-hook]
+description = "Entry hook for syncing tools and dependencies. Exposing as a task for manual run if required"
+hide = true
+depends_post = ["sync"]
+run = [
+    "mise --quiet install",
+]
+
+[tasks.sync]
+description = "Install and sync uv dependencies from uv.lock"
+run = [
+    """
+    {% set lockfile = "uv.lock" %}
+    uv sync --all-groups {% if lockfile is file%}--locked{% endif %}
+    """,
+    """
+    {% set git = ".git" %}
+    {% set config = ".pre-commit-config.yaml" %}
+    {% if git is dir and config is file%}
+    pre-commit install{% endif %}
+    """
+]
+
+[tasks.lock]
+description = "Install dependencies and update uv.lock"
+run = [
+    "uv sync",
+]
+
+[tasks.verify]
+description = "Verify uv lockfile"
+run = "uv lock --locked"
+
+[tasks.unit-test]
+description = "Run pytest suite"
+run = "uv run pytest --cov=src/"
